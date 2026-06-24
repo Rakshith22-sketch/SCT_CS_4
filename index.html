@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Keyboard Activity Monitor</title>
+
+<style>
+body{
+    font-family: Arial, sans-serif;
+    background:#0f172a;
+    color:white;
+    margin:0;
+    padding:20px;
+}
+
+.container{
+    max-width:900px;
+    margin:auto;
+    text-align:center;
+}
+
+h1{
+    margin-bottom:20px;
+}
+
+.card{
+    background:#1e293b;
+    padding:20px;
+    border-radius:10px;
+    margin-bottom:20px;
+}
+
+#keyDisplay{
+    font-size:40px;
+    font-weight:bold;
+    color:#22c55e;
+}
+
+#count{
+    font-size:30px;
+    font-weight:bold;
+}
+
+#log{
+    height:250px;
+    overflow-y:auto;
+    text-align:left;
+}
+
+.log-item{
+    padding:8px;
+    border-bottom:1px solid #334155;
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+<h1>⌨️ Keyboard Activity Monitor</h1>
+
+<div class="card">
+    <h2>Last Key Pressed</h2>
+    <div id="keyDisplay">None</div>
+</div>
+
+<div class="card">
+    <h2>Total Keystrokes</h2>
+    <div id="count">0</div>
+</div>
+
+<div class="card">
+    <h2>Activity Log</h2>
+    <div id="log"></div>
+</div>
+
+</div>
+
+<script>
+
+let totalKeys = 0;
+
+document.addEventListener("keydown", function(event){
+
+    totalKeys++;
+
+    document.getElementById("keyDisplay").innerText = event.key;
+    document.getElementById("count").innerText = totalKeys;
+
+    const log = document.getElementById("log");
+
+    const item = document.createElement("div");
+    item.className = "log-item";
+    item.innerText = "Key Pressed: " + event.key;
+
+    log.prepend(item);
+
+});
+
+</script>
+
+</body>
+</html>
